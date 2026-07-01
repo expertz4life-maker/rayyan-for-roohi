@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ya roohi ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --night: #0a0a12;
+      --deep: #10101e;
+      --surface: #13131f;
+      --gold: #c9a96e;
+      --rose: #e8a0a0;
+      --star: #f0e6d3;
+      --text: #d8cfc4;
+      --muted: #7a7085;
+      --glow: rgba(201, 169, 110, 0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--night);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── STARS ── */
+    #stars-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── LAYOUT ── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .moon {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f5e6c8, #c9a96e 60%, #a07840);
+      box-shadow: 0 0 60px rgba(201, 169, 110, 0.4), 0 0 120px rgba(201, 169, 110, 0.15);
+      margin-bottom: 2.5rem;
+      animation: moonpulse 4s ease-in-out infinite;
+    }
+
+    @keyframes moonpulse {
+      0%, 100% { box-shadow: 0 0 60px rgba(201,169,110,0.4), 0 0 120px rgba(201,169,110,0.15); }
+      50%       { box-shadow: 0 0 80px rgba(201,169,110,0.55), 0 0 160px rgba(201,169,110,0.22); }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 10vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--star);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 360px;
+      margin: 0 auto 3rem;
+      line-height: 1.8;
+    }
+
+    .scroll-hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: fadeup 2s ease-in-out infinite;
+    }
+
+    .scroll-hint svg { opacity: 0.5; }
+
+    @keyframes fadeup {
+      0%, 100% { opacity: 0.4; transform: translateY(0); }
+      50%       { opacity: 1;   transform: translateY(6px); }
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      max-width: 500px;
+      margin: 0 auto 0;
+      padding: 0 2rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0.3;
+    }
+    .divider-icon { color: var(--gold); font-size: 0.9rem; }
+
+    /* ── SECTIONS SHARED ── */
+    .section-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 300;
+      color: var(--star);
+      line-height: 1.2;
+      margin-bottom: 2rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--rose); }
+
+    p {
+      color: var(--text);
+      font-size: 0.97rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.85;
+    }
+
+    /* ── OUR STORY ── */
+    #story { background: var(--deep); }
+
+    .timeline {
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 18px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold), var(--rose), transparent);
+      opacity: 0.3;
+    }
+
+    .t-item {
+      display: flex;
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      align-items: flex-start;
+    }
+
+    .t-dot {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      background: var(--deep);
+      position: relative;
+      z-index: 1;
+    }
+
+    .t-content h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--star);
+      margin-bottom: 0.4rem;
+    }
+
+    .t-content p { margin: 0; font-size: 0.92rem; }
+
+    /* ── REASONS ── */
+    #reasons { background: var(--night); }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .reason-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,169,110,0.12);
+      border-radius: 12px;
+      padding: 1.4rem;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .reason-card:hover {
+      border-color: rgba(201,169,110,0.35);
+      background: rgba(201,169,110,0.05);
+    }
+
+    .reason-emoji { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; }
+
+    .reason-card p {
+      font-size: 0.88rem;
+      margin: 0;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── POEM ── */
+    #poem { background: var(--surface); }
+
+    .poem-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 3vw, 1.35rem);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 2;
+      color: var(--star);
+      margin-top: 2rem;
+      border-left: 2px solid var(--gold);
+      padding-left: 1.8rem;
+    }
+
+    .poem-body .amharic {
+      font-style: normal;
+      font-size: 1.2rem;
+      color: var(--rose);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── LETTER ── */
+    #letter { background: var(--deep); }
+
+    .letter-paper {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(201,169,110,0.15);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      margin-top: 2rem;
+    }
+
+    .letter-paper p { font-size: 0.95rem; }
+
+    .letter-paper .amharic-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--rose);
+      font-style: italic;
+      line-height: 1.9;
+      margin: 1rem 0;
+    }
+
+    .letter-sig {
+      margin-top: 2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    /* ── PROMISE ── */
+    #promise { background: var(--night); }
+
+    .promise-box {
+      margin-top: 2.5rem;
+      background: linear-gradient(135deg, rgba(201,169,110,0.07), rgba(232,160,160,0.05));
+      border: 1px solid rgba(201,169,110,0.2);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+    }
+
+    .promise-box .big-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+      font-weight: 300;
+      color: var(--star);
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+
+    .promise-box .big-text em { color: var(--gold); font-style: italic; }
+
+    .promise-box p { font-size: 0.92rem; color: var(--muted); margin: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 2rem 4rem;
+      background: var(--night);
+    }
+
+    footer .moon-small {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f5e6c8, #c9a96e);
+      margin: 0 auto 1.2rem;
+      opacity: 0.7;
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── REVEAL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 500px) {
+      .reasons-grid { grid-template-columns: 1fr; }
+    }
+    #dua { background: var(--night); }
+
+    .dua-box {
+      background: linear-gradient(135deg, rgba(232,160,160,0.1), rgba(201,169,110,0.05));
+      border: 1px solid rgba(232,160,160,0.25);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      margin-top: 2rem;
+    }
+
+    .dua-box p { font-size: 1.09rem; }
+
+    .dua-highlight {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--rose);
+      font-size: 1.2rem;
+      line-height: 1.9;
+    }
+
+    /* ── QURAN VERSE ── */
+    .quran-verse {
+      background: rgba(201,169,110,0.08);
+      border-left: 3px solid var(--gold);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border-radius: 8px;
+      font-style: italic;
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .quran-citation {
+      font-style: normal;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="moon"></div>
+  <p class="hero-eyebrow">Built from the heart — for you alone</p>
+  <h1 class="hero-title">Rooh<br/><em>Albi</em></h1>
+  <p class="hero-sub">Soul of my heart. This entire space exists because of you, us and more importantly because of <em>Allah</em></p>
+  <div class="scroll-hint">
+    <svg width="16" height="24" viewBox="0 0 16 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="1" width="14" height="22" rx="7" stroke="#c9a96e" stroke-width="1"/>
+      <circle cx="8" cy="7" r="2" fill="#c9a96e"/>
+    </svg>
+    scroll
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- OUR STORY -->
+<section id="story">
+  <div class="section-inner">
+    <span class="section-label reveal">Our Story</span>
+    <h2 class="section-title reveal">Where it all <em>began</em></h2>
+    <p class="reveal">Some things don't have a dramatic beginning. They just quietly start — and before you know it, they're the most important thing in your world.</p>
+    <div class="timeline reveal">
+      <div class="t-item">
+        <div class="t-dot">🌱</div>
+        <div class="t-content">
+          <h3>The Beginning</h3>
+          <p>You sat right in front of me. Close enough to notice, close enough to feel some friendship. That's where it started — in the ordinary, the everyday, the just-being-near-each-other.</p>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot">🕌</div>
+        <div class="t-content">
+          <h3>My Shahada</h3>
+          <p>One of the biggest moments of my life — you wanted to be there but unfortunately you werent bcuz of some reasons(ruq sefer nebersh ena enem hamidn alqerebkutm neber). But the next day after i took my shahada you were really happy for me. That day I stopped fearing you and I really wanted you as a friend.</p>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot">🎁</div>
+        <div class="t-content">
+          <h3>The Gift</h3>
+          <p>You gave me the <em>Quran</em> with your own hands. Wrote something with your own heart. And handed it to me. I don't think you know what that did to me.</p>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot">🔒</div>
+        <div class="t-content">
+          <h3>Now & Forever</h3>
+          <p>School ended. Summer started. But nothing between us ends. The plan was always you. The plan will always be you — and one day, Nikah, and a life built together, blessed by Allah.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- REASONS -->
+<section id="reasons">
+  <div class="section-inner">
+    <span class="section-label reveal">Why I Love You</span>
+    <h2 class="section-title reveal">The things about you that <em>undo me</em></h2>
+    <div class="reasons-grid reveal">
+      <div class="reason-card">
+        <span class="reason-emoji">🤍</span>
+        <p>You were there for me even when i was at my lowest. Even before we confessed our feelings. </p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-emoji">✋</span>
+        <p>The <em>Quran</em>. The handwritten letters. That's not just love, thats love in its purest form.</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-emoji">🌙</span>
+        <p>The peace you give me. Effortless, real, unshakeable peace. I never had that before you.</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-emoji">🚶‍♂️</span>
+        <p>Walking you home. The simplest thing. And somehow the most precious.</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-emoji">🙈</span>
+        <p>The way you look at me. beqa <em><i>sisitish</i></em> yarrahmannn✨ wellahiiiiii</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-emoji">🌸</span>
+        <p>The way you smile when you get shy.</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-emoji">💫</span>
+        <p>You are my fresh start. Everything good in me now has your fingerprints on it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- DUA SECTION -->
+<section id="dua">
+  <div class="section-inner">
+    <span class="section-label reveal">The Most Beautiful Thing</span>
+    <h2 class="section-title reveal">Your <em>Dua</em> for me</h2>
+    <div class="dua-box reveal">
+      <p>While I was lost with someone who wasn't mine, You were in pain. But your pain didn't stop you from loving me. Your broken heart didn't stop you from making dua.</p>
+      <p class="dua-highlight">You prayed for my khayr. You prayed for my goodness. You prayed for me to find my way — even when finding my way meant being with Retal. You sacrificed your own peace to pray for mine.</p>
+      <p>And Allah listened. He always listens.</p>
+      <div class="quran-verse reveal">
+        "And when My servants ask you, [O Muhammad], concerning Me - indeed I am near. I respond to the invocation of the supplicant when he calls upon Me."
+        <div class="quran-citation">— Quran 2:186</div>
+      </div>
+      <p>Without your dua, I would still be in fake love and lies. Without Allah's mercy in answer to your duas, I would have lost you entirely. Alhamdulillah for everything. Alhamdulillah for your love that never wavered, even when I couldn't see it.</p>
+      <br>
+      <p>Wellahi yhenn neger sastaws lanchi yeneberegn nafqot sew kemiredaw belay yhonal. Beqa yehone kemeten belay hono aleqsalew mknyatum be ahun seat kanchi gar alemehone yaskefagnal.<br>
+        Gn demo 1 gize yalshgnin neger astawsalew "reyuu hulum neger le khayr nw eshi" yhen ngigirishin sastaws demo Allah yeruqun asabi endehone eredalew kezam leqsoyen aqomalew. Wellahi bezih dunya lay benorkuachew zemenat hulu endanchi lben yegezachiwm hone yemafeqrat set yelechim. Lemn blesh endatiteyqign eshii. Mknyatum ene erase mknyatun alawkewm. ye <em>Allah(SWT)</em> eqid ena alama nw malet bcha nw. yene betaaammm nw yenafeqshign wellahi yhenin mekad alchlm gn yhenin nafqot ahun kalehubet level lemadeg ena erasen lemashashal lemeteqem emokralew.
+      in sha Allah 12 sngeba endezihgnaw amet alashofm (this applies to you too eshi yene)</p>
+      <p>
+        Demo huletachnin kemiyamesaslu negeroch mehal 1ndu yehonew educational talent nw(huletachnm class besemanew arif nw mnseraw) yaw arif aybalm gn huletachnm potentialachnin keteteqemn betam tiliq bota mnders aynet sewoch nen degmom yhinin talent leseten Allah msgana ygebawal. Slezih yene, erasishin ende tkikilegnawa mehdi mayet jemri. Bezih kremt yebefitochun ametat tmhrt(9th, 10th, ena 11th) bedenb awqen nw mecheres yalebn cuss Allah senefochin aywedm slezih egna Allah kemitelachew sewoch mehal lalemehon bedenb megobez alebn demo huletachnm endemnchl awqalew banchim be mulu lbe amnbshalew yene wd endatasafrign eshi. (yhen yemlew anchin lemachenaneq sayhon endemamnbsh endtawqi nw eshi yene aynama)
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- POEM -->
+<section id="poem">
+  <div class="section-inner">
+    <span class="section-label reveal">A Poem</span>
+    <h2 class="section-title reveal">What I'd say if words were <em>enough</em></h2>
+    <div class="poem-body reveal">
+      <span class="amharic">
+    Rooh Albi
+<br>
+It's only been a few days since you left my sight,<br>
+but I feel your absence like the absence of light.<br>
+I count the hours, I reach for you at night,<br>
+and I pray to Allah that you're going to be alright.<br>
+<br>
+Roohi, you are never truly far from me,<br>
+you live in every dua, every moment I'm set free.<br>
+Allah placed you in my path so I could see ,<br>
+that some people are a mercy, and you are that to me.<br>
+<br>
+If the world gets heavy, if your heart feels full of weight,<br>
+if your family brings you pain you didn't choose or create,<br>
+remember someone loves you, someone choosing not to wait,<br>
+someone asking Allah for you, early and late.<br>
+<br>
+You don't have to carry anything alone anymore,<br>
+that is a promise I made deep in my core.<br>
+Not just to you — to Allah I wholeheartedly swore,<br>
+and I mean every word, down to the very core.<br>
+<br>
+Miss me when you need to, let the feelings come,<br>
+but know that I am with you even when I'm not even home.<br>
+This summer is a distance, not the end of what we've become,<br>
+we are not the kind of story that always comes undone.<br>
+<br>
+Neger alesh, yene — I'm still right here,<br>
+missing you, praying for you, always holding you near.<br>
+Every single day until the day you reappear <br>
+you are never alone, my love. That's what I want you to hear.
+</span><br/><br/>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- LETTER -->
+<section id="letter">
+  <div class="section-inner">
+    <span class="section-label reveal">Open Letter</span>
+    <h2 class="section-title reveal">From me. <em>To you.</em></h2>
+    <div class="letter-paper reveal">
+      <p>Yene fqr,</p>
+      <p>This isn't a website. This is me trying to put into something permanent what I feel in every quiet moment when you're on my mind — which is always.</p>
+      <p>You don't know what you saved me from. Or maybe you do. Either way, you never made me feel like I owed you for it. You just loved me clean. Loved me right. And I don't take that lightly.</p>
+      <p class="amharic-line">yene ejg betam endemwedsh hulgizem yitaweqlgnn🥹🥹🥹🥹🥹</p>
+      <p>The summer is long. Two months without seeing your face, without walking you home, without sitting behind you and feeling like everything is right with the world. I'm going to write in that notebook every single day. Not because I have to. Because I can't not.</p>
+      <p>My plan was always you. It still is. Nikah. A life. A home blessed by Allah. That's not a dream — that's a direction. And I'm walking toward it with everything I have.</p>
+      <p>No one will ever take your place.<br/>You are the queen of my heart.<br/>You are my first priority.<br/>You are mine — and I am completely, fully yours.</p>
+      <div class="letter-sig">
+        Yehulgizem afqarish,<br/>
+        Reyuu 🔒
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- PROMISE -->
+<section id="promise">
+  <div class="section-inner">
+    <span class="section-label reveal">The Promise</span>
+    <h2 class="section-title reveal">What I'm <em>focused</em> on</h2>
+    <div class="promise-box reveal">
+      <p class="big-text">
+        I will love you like<br/>
+        <em>no man before me.</em><br/>
+        I will be the man<br/>
+        you waited for<br>
+        and the man you<br>
+        trust with ur full<br>
+        HEART<br>
+        ❤️ 
+      </p>
+      <p>Signed, sealed, and given to Allah as a witness. 🕊️</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="moon-small"></div>
+  <p>Yene aynama, ejg betam afeqrshalew ❤️ </p>
+  <p>Made entirely for the love of my life ❤️ — with every piece of me.</p>
+</footer>
+
+<script>
+  // ── STARS ──
+  const canvas = document.getElementById('stars-canvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function initStars() {
+    stars = [];
+    const count = Math.floor((canvas.width * canvas.height) / 4000);
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.2 + 0.2,
+        alpha: Math.random(),
+        speed: Math.random() * 0.005 + 0.002,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    frame++;
+    for (const s of stars) {
+      const a = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(s.phase + frame * s.speed));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(240, 230, 211, ${a})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  initStars();
+  draw();
+  window.addEventListener('resize', () => { resize(); initStars(); });
+
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
